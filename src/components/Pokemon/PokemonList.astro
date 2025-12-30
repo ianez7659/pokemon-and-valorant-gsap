@@ -1,0 +1,75 @@
+<html lang="en">
+  <head>
+    <title>Pokémon</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <h1>Pokémon Gallery</h1>
+
+    <div id="pokemon-list"></div>
+    <button id="fetch-more">Fetch More</button>
+
+    <script type="module">
+      let pokemons = [];
+      let offset = 0;
+
+      const fetchPokemonData = async (offset = 0) => {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon?offset=${offset}&limit=10`);
+        const data = await res.json();
+        return data.results;
+      };
+
+      const fetchMore = async () => {
+        const newPokemons = await fetchPokemonData(offset);
+        offset += 10;
+        pokemons = [...pokemons, ...newPokemons.map(p => ({ ...p, image: null }))];
+        render();
+        attachHandlers();
+        animate();
+      };
+
+      const render = () => {
+        const container = document.getElementById("pokemon-list");
+        container.innerHTML = "";
+        pokemons.forEach((p) => {
+          const div = document.createElement("div");
+          div.className = "pokemon-card";
+          div.setAttribute("data-name", p.name);
+          div.innerHTML = `<h2>${p.name}</h2><img id="${p.name}" src="${p.image || ""}" width="100" />`;
+          container.appendChild(div);
+        });
+      };
+
+      const attachHandlers = () => {
+        document.querySelectorAll(".pokemon-card").forEach((card, index) => {
+          card.addEventListener("click", async () => {
+            const name = card.dataset.name;
+            const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
+            const data = await res.json();
+            pokemons[index].image = data.sprites.front_default;
+            render();
+            attachHandlers();
+            gsap.from(`#${name}`, { scale: 0, rotation: 360, duration: 0.5 });
+          });
+        });
+      };
+
+      const animate = () => {
+        gsap.from(".pokemon-card", { opacity: 0, y: 30, duration: 0.6, stagger: 0.1 });
+      };
+
+      document.getElementById("fetch-more").addEventListener("click", fetchMore);
+      fetchMore();
+    </script>
+
+    <style>
+      .pokemon-card {
+        border: 1px solid #ccc;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 10px;
+        text-align: center;
+      }
+    </style>
+  </body>
+</html>

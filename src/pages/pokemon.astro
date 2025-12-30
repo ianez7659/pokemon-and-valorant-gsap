@@ -1,0 +1,45 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pokémon Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles/pokemon.css" />
+  </head>
+
+  <body>
+
+    <header style="display: flex; justify-content: space-between; padding: 0.5rem;">
+      <!-- <h1 style="color: #2a75bb;">Pokémon Gallery</h1> -->
+      <img src="/pokemon-logo.png" style="width: 200px;" alt="logo">
+      <button id="toggle-storage">Storage</button>
+      
+    </header>
+
+    <main>
+      <div class="pokemon-grid" id="pokemon-list"></div>
+
+      <div class="fetch-more-wrapper">
+        <button id="fetch-more">More Gacha</button>
+      </div>
+
+      <div id="storage-overlay" class="storage-overlay hidden">
+        <div id="close-storage" class="storage-popup">
+          <!-- <button id="close-storage" class="close-storage"></button> -->
+          <h2 style="text-align: center; color:white;">STORAGE</h2>
+          <div class="pokemon-grid" id="storage-list"></div>
+        </div>
+      </div>
+
+      <div id="pokemon-modal" class="modal hidden">
+        <div class="modal-content">
+          <button id="close-modal"></button>
+          <h2 id="modal-name"></h2>
+          <img id="modal-image" class="modal-image" alt="Detailed Pokémon" />
+          <p id="modal-details"></p>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/scripts/pokemonClient.js"></script>
+  </body>
+</html>

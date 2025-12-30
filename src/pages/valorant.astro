@@ -1,0 +1,33 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Valorant Agents</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles/valorant.css" />
+  </head>
+
+  <body>
+    <header style="display: flex; justify-content: space-between; padding: 0.5rem;">
+      <img src="/valorant-logo.png" style="width: 200px;" alt="logo" />
+    </header>
+
+    <main>      
+      <div class="agent-grid" id="agent-list"></div>
+
+      <div class="button-group">
+        <button id="fetch-more" class="action-button">Fetch More</button>
+        <button id="flip-toggle" class="action-button">Flip All</button>
+      </div>
+
+      <div id="agent-modal" class="modal hidden">
+        <div class="modal-content">
+          <button id="close-agent-modal">✕</button>
+          <h2 id="agent-name"></h2>
+          <img id="agent-image" alt="Agent Image" />
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/scripts/valorantClient.js"></script>
+  </body>
+</html>

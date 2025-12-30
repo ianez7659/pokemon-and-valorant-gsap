@@ -1,0 +1,99 @@
+---
+---
+
+<html lang="en">
+  <head>
+    <title>Home</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Helvetica, sans-serif;
+        background-color: #0f1923;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        text-align: center;
+        padding: 2rem;
+        overflow-x: hidden;
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        color: #f8f5f5;
+        letter-spacing: 1px;
+        text-shadow: 0 4px 12px rgba(255, 70, 85, 0.3);
+      }
+
+      #hover-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+
+      #nav-image-buttons {
+        display: flex;
+        gap: 15rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      .nav-image-btn {
+        display: inline-block;
+        width: 350px;
+        aspect-ratio: 3 / 2;
+        background-color: white;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        transition: transform 0.3s ease;
+        position: relative;
+        box-sizing: border-box; 
+      }
+
+      .nav-image-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border: 6px solid white;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+        box-sizing: border-box;
+      }
+
+      .nav-image-btn:hover img {
+        box-shadow: 0 12px 24px rgba(255, 70, 85, 0.4);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="hover-bg"></div>
+    <h1 id="home-title">Pokémon & Valorant</h1>
+    <div id="nav-image-buttons">
+      <a href="/pokemon" class="nav-image-btn" data-bg="/index-pokemon.webp">
+        <img src="/index-pokemon.webp" alt="Go to Pokémon Page" />
+      </a>
+      <a href="/valorant" class="nav-image-btn" data-bg="/index-valorant.jpg">
+        <img src="/index-valorant.jpg" alt="Go to Valorant Page" />
+      </a>
+    </div>
+
+    <script type="module" src="/src/scripts/indexAnimation.js"></script>
+  </body>
+</html>

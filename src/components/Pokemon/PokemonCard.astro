@@ -1,0 +1,22 @@
+---
+const { pokemon } = Astro.props;
+---
+
+<div class="pokemon-card" data-name={pokemon.name}>
+  <h2>{pokemon.name}</h2>
+  <img id={pokemon.name} class="pokemon-img" src={pokemon.image || ""} alt={pokemon.name} width="100" height="100" />
+</div>
+
+<style>
+  .pokemon-card {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .pokemon-card:hover {
+    transform: scale(1.05);
+  }
+</style>
